@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <title>Solglob browser test</title>
+  <style>
+    body { margin: 0; font: 14px system-ui; background: #111827; color: #e5e7eb; }
+    iframe { width: 1280px; height: 600px; border: 0; display: block; }
+    pre { margin: 0; padding: 16px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <iframe id="app" title="Solglob test"></iframe>
+  <pre id="result">Testar…</pre>
+  <script>
+  (() => {
+    const frame = document.getElementById('app');
+    const result = document.getElementById('result');
+    const checks = [];
+
+    const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+
+    function assert(name, condition, details = '') {
+      checks.push({ name, passed: Boolean(condition), details });
+      if (!condition) throw new Error(`${name}: ${details}`);
+    }
+
+    async function loadFresh(suffix) {
+      const loaded = new Promise(resolve => frame.addEventListener('load', resolve, { once: true }));
+      frame.src = `../index.html?browser-test=${suffix}-${Date.now()}`;
+      await loaded;
+      const doc = frame.contentDocument;
+      for (let attempt = 0; attempt < 80; attempt++) {
+        if (!doc.getElementById('globeStage').classList.contains('loading')) break;
+        await wait(50);
+      }
+      await wait(120);
+      return {
+        win: frame.contentWindow,
+        doc,
+        canvas: doc.getElementById('globeCanvas')
+      };
+    }
+
+    function sendPointer(win, canvas, type, pointerId, point, primary) {
+      canvas.dispatchEvent(new win.PointerEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        pointerId,
+        pointerType: 'touch',
+        isPrimary: primary,
+        buttons: type === 'pointerup' ? 0 : 1,
+        clientX: point[0],
+        clientY: point[1]
+      }));
+    }
+
+    function tap(app, point, pointerId = 1) {
+      sendPointer(app.win, app.canvas, 'pointerdown', pointerId, point, true);
+      sendPointer(app.win, app.canvas, 'pointerup', pointerId, point, true);
+    }
+
+    function markerPoint(doc) {
+      const match = doc.getElementById('marker').style.transform.match(/translate3d\(([-\d.]+)px, ([-\d.]+)px/);
+      return match ? [Number(match[1]), Number(match[2])] : null;
+    }
+
+    function opaqueSpan(canvas, cssY) {
+      const scale = canvas.width / canvas.getBoundingClientRect().width;
+      const pixels = canvas.getContext('2d').getImageData(0, Math.round(cssY * scale), canvas.width, 1).data;
+      let first = -1;
+      let last = -1;
+      for (let x = 0; x < canvas.width; x++) {
+        if (pixels[x * 4 + 3] > 100) {
+          if (first < 0) first = x;
+          last = x;
+        }
+      }
+      return first < 0 ? 0 : (last - first + 1) / scale;
+    }
+
+    async function testDoubleTap() {
+      const app = await loadFresh('double');
+      const rect = app.canvas.getBoundingClientRect();
+      const center = [rect.width / 2, rect.height * 0.43];
+      const anchor = [center[0] + 55, center[1] + 18];
+      tap(app, anchor, 1);
+      await wait(60);
+      const spanBefore = opaqueSpan(app.canvas, center[1]);
+      tap(app, anchor, 2);
+      await wait(700);
+      const spanAfter = opaqueSpan(app.canvas, center[1]);
+      const marker = markerPoint(app.doc);
+      assert('Dubbeltryck förstorar globen', spanAfter > spanBefore * 1.35, `${spanBefore.toFixed(1)} → ${spanAfter.toFixed(1)} px`);
+      assert('Dubbeltryck behåller vald punkt', marker && Math.hypot(marker[0] - anchor[0], marker[1] - anchor[1]) < 2, JSON.stringify(marker));
+    }
+
+    async function testPinchAndRotation() {
+      const app = await loadFresh('pinch');
+      const rect = app.canvas.getBoundingClientRect();
+      const center = [rect.width / 2, rect.height * 0.43];
+      const anchor = [center[0] + 60, center[1] + 16];
+      tap(app, anchor, 1);
+      await wait(80);
+      const selectedCoordinates = app.doc.getElementById('locationText').textContent;
+      const spanBefore = opaqueSpan(app.canvas, center[1]);
+
+      sendPointer(app.win, app.canvas, 'pointerdown', 11, [anchor[0] - 32, anchor[1]], true);
+      sendPointer(app.win, app.canvas, 'pointerdown', 12, [anchor[0] + 32, anchor[1]], false);
+      sendPointer(app.win, app.canvas, 'pointermove', 11, [anchor[0] - 65, anchor[1]], true);
+      sendPointer(app.win, app.canvas, 'pointermove', 12, [anchor[0] + 65, anchor[1]], false);
+      sendPointer(app.win, app.canvas, 'pointerup', 11, [anchor[0] - 65, anchor[1]], true);
+      sendPointer(app.win, app.canvas, 'pointerup', 12, [anchor[0] + 65, anchor[1]], false);
+      await wait(220);
+
+      const spanAfter = opaqueSpan(app.canvas, center[1]);
+      const markerAfterPinch = markerPoint(app.doc);
+      assert('Nypzoom förstorar globen', spanAfter > spanBefore * 1.55, `${spanBefore.toFixed(1)} → ${spanAfter.toFixed(1)} px`);
+      assert('Nypzoom är punktcentrerad', markerAfterPinch && Math.hypot(markerAfterPinch[0] - anchor[0], markerAfterPinch[1] - anchor[1]) < 2, JSON.stringify(markerAfterPinch));
+
+      const beforeRotation = markerPoint(app.doc);
+      sendPointer(app.win, app.canvas, 'pointerdown', 21, center, true);
+      sendPointer(app.win, app.canvas, 'pointermove', 21, [center[0] - 90, center[1] - 12], true);
+      sendPointer(app.win, app.canvas, 'pointerup', 21, [center[0] - 90, center[1] - 12], true);
+      await wait(180);
+      const afterRotation = markerPoint(app.doc);
+      assert('Rotation flyttar kartan stabilt', beforeRotation && afterRotation && Math.hypot(afterRotation[0] - beforeRotation[0], afterRotation[1] - beforeRotation[1]) > 30, `${JSON.stringify(beforeRotation)} → ${JSON.stringify(afterRotation)}`);
+      assert('Rotation ändrar inte vald koordinat', app.doc.getElementById('locationText').textContent === selectedCoordinates, app.doc.getElementById('locationText').textContent);
+    }
+
+    (async () => {
+      try {
+        await testDoubleTap();
+        await testPinchAndRotation();
+        result.dataset.status = 'passed';
+      } catch (error) {
+        checks.push({ name: 'Testkörning', passed: false, details: error.message });
+        result.dataset.status = 'failed';
+      }
+      result.textContent = checks.map(check => `${check.passed ? 'PASS' : 'FAIL'} ${check.name}${check.details ? ` — ${check.details}` : ''}`).join('\n');
+    })();
+  })();
+  </script>
+</body>
+</html>

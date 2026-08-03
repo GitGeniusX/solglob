@@ -1,7 +1,7 @@
 # Attribution
 
-Earth imagery: `earth-political.jpg` is based on the Blue Marble texture distributed with the [three-globe](https://github.com/vasturiano/three-globe) example assets (MIT License).
+Political globe rendering uses [D3](https://github.com/d3/d3) 7.9.0 (ISC License), [TopoJSON Client](https://github.com/topojson/topojson-client) 3.1.0 (ISC License), and [Versor](https://github.com/Fil/versor) 0.2.0 (ISC License).
 
-Country and coastline boundaries were rendered from the Basemap boundary dataset. Country and continent labels were added specifically for Solglob.
+Country and coastline boundaries use [World Atlas](https://github.com/topojson/world-atlas) 2.0.2, derived from the public-domain [Natural Earth](https://www.naturalearthdata.com/) Admin 0 dataset. Swedish label lookup uses ISO country codes from [i18n-iso-countries](https://github.com/michaelwittig/node-i18n-iso-countries) 7.14.0 (MIT License) together with the browser's `Intl.DisplayNames` implementation.
 
 The sunrise/sunset calculation follows the standard NOAA-style approximation using an apparent solar zenith of 90.833 degrees.

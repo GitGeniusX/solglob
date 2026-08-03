@@ -2,8 +2,9 @@
 
 En mobilanpassad PWA där användaren kan:
 
-- rotera globen och zooma in upp till cirka fem gånger närmare än i första versionen
-- zooma med nypgest, mushjul, dubbeltryck eller knapparna +/−
+- rotera en politisk vektorglob med tydliga länder och nationsgränser
+- zooma mjukt mot pekaren med nypgest, mushjul, dubbeltryck eller knapparna +/−
+- se dynamiska svenska landnamn som anpassas efter zoomnivån
 - trycka på globen för att välja latitud och longitud
 - se vald position markerad med ett tydligt kryss
 - använda telefonens aktuella position
@@ -14,15 +15,19 @@ En mobilanpassad PWA där användaren kan:
 
 ## Testa lokalt
 
-Appen kan öppnas direkt genom att dubbelklicka på `index.html`. För full PWA-funktion, positionering och säkrare externa anrop rekommenderas en lokal webbserver:
+Kartdata läses från lokala filer, så appen ska köras genom en lokal webbserver:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Öppna sedan `http://localhost:8080`.
+Öppna sedan `http://localhost:8080`. Efter första kompletta laddningen cachar service worker all globkod och kartdata så att PWA:n kan starta offline.
 
 Positionering och installation som PWA kräver HTTPS när appen inte körs på localhost. Mappen kan publiceras direkt med exempelvis GitHub Pages eller Cloudflare Pages.
+
+## Verifiera globinteraktionen
+
+Med den lokala webbservern igång, öppna `http://localhost:8080/tests/globe-browser-test.html`. Testet verifierar punktcentrerad dubbeltrycks- och nypzoom, rotation och att vald koordinat bevaras.
 
 ## Tidszon och sommartid
 
