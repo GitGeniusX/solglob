@@ -1,0 +1,17 @@
+{
+  "name": "Solglob",
+  "short_name": "Solglob",
+  "description": "Välj en plats på en interaktiv jordglob och se soluppgång och solnedgång för valfritt datum.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050914",
+  "theme_color": "#07101e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
