@@ -76,6 +76,15 @@
       return match ? [Number(match[1]), Number(match[2])] : null;
     }
 
+    function selectedLocation(doc) {
+      const match = doc.getElementById('locationText').textContent.match(/([\d.]+)° ([NS]) · ([\d.]+)° ([EW])/);
+      if (!match) return null;
+      return [
+        Number(match[3]) * (match[4] === 'W' ? -1 : 1),
+        Number(match[1]) * (match[2] === 'S' ? -1 : 1)
+      ];
+    }
+
     function markerIsVisible(doc, canvas) {
       const marker = doc.getElementById('marker');
       const markerRect = marker.getBoundingClientRect();
@@ -169,11 +178,30 @@
       assert('Styrplattans nypzoom stoppar sidzoom', prevented, 'wheel-händelsen ska vara förhindrad');
     }
 
+    async function testDeepZoom() {
+      const app = await loadFresh('deep');
+      const rect = app.canvas.getBoundingClientRect();
+      const center = [rect.width / 2, rect.height * 0.43];
+      for (let step = 0; step < 24; step++) sendTrackpadPinch(app, center, -100);
+      await wait(180);
+      tap(app, center, 31);
+      await wait(40);
+      const centerLocation = selectedLocation(app.doc);
+      tap(app, [center[0] + 100, center[1]], 32);
+      await wait(40);
+      const offsetLocation = selectedLocation(app.doc);
+      const distance = centerLocation && offsetLocation
+        ? app.win.d3.geoDistance(centerLocation, offsetLocation) * 180 / Math.PI
+        : Infinity;
+      assert('Extra djup zoom passerar den gamla maxnivån', distance < 2, `${distance.toFixed(2)}° per 100 px`);
+    }
+
     (async () => {
       try {
         await testDoubleTap();
         await testPinchAndRotation();
         await testTrackpadPinch();
+        await testDeepZoom();
         result.dataset.status = 'passed';
       } catch (error) {
         checks.push({ name: 'Testkörning', passed: false, details: error.message });
