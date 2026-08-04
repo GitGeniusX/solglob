@@ -1275,7 +1275,10 @@
         if (!pointOnGlobe(point)) return;
         event.preventDefault();
         const factor = Math.exp(-event.deltaY * 0.00135);
-        animateZoom(zoom * factor, point);
+        cancelAnimation();
+        setZoomAt(zoom * factor, point);
+        render(true);
+        scheduleHighDetail();
       }, { passive: false });
 
       function centerOn(lat, lng) {

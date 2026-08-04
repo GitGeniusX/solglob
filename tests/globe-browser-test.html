@@ -60,6 +60,17 @@
       sendPointer(app.win, app.canvas, 'pointerup', pointerId, point, true);
     }
 
+    function sendTrackpadPinch(app, point, deltaY) {
+      return app.canvas.dispatchEvent(new app.win.WheelEvent('wheel', {
+        bubbles: true,
+        cancelable: true,
+        ctrlKey: true,
+        deltaY,
+        clientX: point[0],
+        clientY: point[1]
+      }));
+    }
+
     function markerPoint(doc) {
       const match = doc.getElementById('marker').style.transform.match(/translate3d\(([-\d.]+)px, ([-\d.]+)px/);
       return match ? [Number(match[1]), Number(match[2])] : null;
@@ -138,10 +149,31 @@
       assert('Rotation ändrar inte vald koordinat', app.doc.getElementById('locationText').textContent === selectedCoordinates, app.doc.getElementById('locationText').textContent);
     }
 
+    async function testTrackpadPinch() {
+      const app = await loadFresh('trackpad');
+      const rect = app.canvas.getBoundingClientRect();
+      const center = [rect.width / 2, rect.height * 0.43];
+      const anchor = [center[0] + 48, center[1] + 12];
+      tap(app, anchor, 1);
+      await wait(80);
+      const spanBefore = opaqueSpan(app.canvas, center[1]);
+      let prevented = true;
+      for (let step = 0; step < 24; step++) {
+        prevented = sendTrackpadPinch(app, anchor, -12) === false && prevented;
+      }
+      await wait(180);
+      const spanAfter = opaqueSpan(app.canvas, center[1]);
+      const marker = markerPoint(app.doc);
+      assert('Styrplattans nypzoom förstorar globen', spanAfter > spanBefore * 1.3, `${spanBefore.toFixed(1)} → ${spanAfter.toFixed(1)} px`);
+      assert('Styrplattans nypzoom är punktcentrerad', marker && Math.hypot(marker[0] - anchor[0], marker[1] - anchor[1]) < 2, JSON.stringify(marker));
+      assert('Styrplattans nypzoom stoppar sidzoom', prevented, 'wheel-händelsen ska vara förhindrad');
+    }
+
     (async () => {
       try {
         await testDoubleTap();
         await testPinchAndRotation();
+        await testTrackpadPinch();
         result.dataset.status = 'passed';
       } catch (error) {
         checks.push({ name: 'Testkörning', passed: false, details: error.message });
