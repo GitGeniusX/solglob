@@ -65,6 +65,15 @@
       return match ? [Number(match[1]), Number(match[2])] : null;
     }
 
+    function markerIsVisible(doc, canvas) {
+      const marker = doc.getElementById('marker');
+      const markerRect = marker.getBoundingClientRect();
+      const canvasRect = canvas.getBoundingClientRect();
+      return getComputedStyle(marker).display !== 'none' &&
+        markerRect.right > canvasRect.left && markerRect.left < canvasRect.right &&
+        markerRect.bottom > canvasRect.top && markerRect.top < canvasRect.bottom;
+    }
+
     function opaqueSpan(canvas, cssY) {
       const scale = canvas.width / canvas.getBoundingClientRect().width;
       const pixels = canvas.getContext('2d').getImageData(0, Math.round(cssY * scale), canvas.width, 1).data;
@@ -93,6 +102,7 @@
       const marker = markerPoint(app.doc);
       assert('Dubbeltryck förstorar globen', spanAfter > spanBefore * 1.35, `${spanBefore.toFixed(1)} → ${spanAfter.toFixed(1)} px`);
       assert('Dubbeltryck behåller vald punkt', marker && Math.hypot(marker[0] - anchor[0], marker[1] - anchor[1]) < 2, JSON.stringify(marker));
+      assert('Vald plats har en synlig markör', markerIsVisible(app.doc, app.canvas), app.doc.getElementById('marker').style.transform);
     }
 
     async function testPinchAndRotation() {
