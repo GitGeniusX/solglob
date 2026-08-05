@@ -1,5 +1,7 @@
 # Solglob
 
+Publicerad app: [gitgeniusx.github.io/solglob](https://gitgeniusx.github.io/solglob/)
+
 En mobilanpassad PWA där användaren kan:
 
 - rotera en politisk vektorglob med tydliga länder och nationsgränser
