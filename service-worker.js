@@ -1,4 +1,4 @@
-const CACHE = 'solglob-v6';
+const CACHE = 'solglob-v11';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const ASSETS = [
   './assets/vendor/d3.v7.9.0.min.js',
   './assets/vendor/topojson-client.v3.1.0.min.js',
   './assets/vendor/versor.v0.2.0.min.js',
+  './assets/data/solar-eclipses.v1.js?schema=3',
   './assets/data/country-codes.v7.14.0.json',
   './assets/data/countries-110m.v2.0.2.json',
   './assets/data/countries-50m.v2.0.2.json'

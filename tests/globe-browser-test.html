@@ -108,6 +108,93 @@
       return first < 0 ? 0 : (last - first + 1) / scale;
     }
 
+    async function testEclipseControls() {
+      const app = await loadFresh('eclipses');
+      const select = app.doc.getElementById('eclipseSelect');
+      const slider = app.doc.getElementById('eclipseSlider');
+      const play = app.doc.getElementById('eclipsePlay');
+      const currentCoverage = app.doc.getElementById('coverageCurrent');
+      const maximumCoverage = app.doc.getElementById('coverageMaximum');
+      assert('Femtio kommande förmörkelser är lokalt tillgängliga', app.win.SOLAR_ECLIPSES.length === 50, String(app.win.SOLAR_ECLIPSES.length));
+      assert('Förmörkelsedatan har rätt schemasversion', app.win.SOLAR_ECLIPSES_SCHEMA === 3, String(app.win.SOLAR_ECLIPSES_SCHEMA));
+      assert('Alla förmörkelser har lokala beräkningsparametrar', app.win.SOLAR_ECLIPSES.every(eclipse => eclipse.bessel), app.win.SOLAR_ECLIPSES.map(eclipse => Boolean(eclipse.bessel)).join(', '));
+      assert('Alla förmörkelser har ett rörligt penumbraspår', app.win.SOLAR_ECLIPSES.every(eclipse => eclipse.shadowPath.length >= 2), app.win.SOLAR_ECLIPSES.map(eclipse => eclipse.shadowPath.length).join(', '));
+      const typeCounts = app.win.SOLAR_ECLIPSES.reduce((counts, eclipse) => {
+        counts[eclipse.type] = (counts[eclipse.type] || 0) + 1;
+        return counts;
+      }, {});
+      assert('Alla fyra typerna ingår', typeCounts.total === 16 && typeCounts.annular === 17 && typeCounts.partial === 16 && typeCounts.hybrid === 1, Object.entries(typeCounts).map(([type, count]) => `${type}:${count}`).join(', '));
+      assert('Väljaren är grupperad per år', select.querySelectorAll('optgroup').length > 10 && select.options.length === 50, `${select.querySelectorAll('optgroup').length} grupper · ${select.options.length} val`);
+      assert('Panelen visar det dynamiska antalet', app.doc.getElementById('eclipseCount').textContent === '50 kommande', app.doc.getElementById('eclipseCount').textContent);
+      const optionStyle = app.win.getComputedStyle(select.options[0]);
+      assert('Dropdownens datum har explicit hög kontrast', optionStyle.color === 'rgb(248, 251, 255)' && optionStyle.backgroundColor === 'rgb(17, 26, 45)', `${optionStyle.color} på ${optionStyle.backgroundColor}`);
+      assert('Nästa förmörkelse är förvald', select.value === '2026-08-12-total', select.value);
+      assert('NASA:s maximala magnitud visas', app.doc.getElementById('eclipseMeta').textContent.includes('1,0386'), app.doc.getElementById('eclipseMeta').textContent);
+      assert('Aktuell täckning är standardläget', currentCoverage.getAttribute('aria-pressed') === 'true', currentCoverage.getAttribute('aria-pressed'));
+      assert('Lokal täckning vid vald tid visas', app.doc.getElementById('eclipseLocal').textContent.includes('vid vald tid'), app.doc.getElementById('eclipseLocal').textContent);
+      assert('Lokal maximal yttäckning finns som referens', app.doc.getElementById('eclipseLocal').textContent.includes('maximum 83,0 %'), app.doc.getElementById('eclipseLocal').textContent);
+      const initialCoverageKey = app.canvas.dataset.eclipseCoverageKey;
+      const initialLocalCoverage = app.doc.getElementById('eclipseLocal').textContent;
+
+      slider.value = slider.min;
+      slider.dispatchEvent(new app.win.Event('input', { bubbles: true }));
+      await wait(80);
+      assert('Tidsreglaget visar penumbrans start i UTC', app.doc.getElementById('eclipseTime').textContent === '15:36:45 UTC', app.doc.getElementById('eclipseTime').textContent);
+      assert('Procentfältet följer vald tid', app.canvas.dataset.eclipseCoverageKey !== initialCoverageKey, `${initialCoverageKey} → ${app.canvas.dataset.eclipseCoverageKey}`);
+      assert('Lokal procent följer vald tid', app.doc.getElementById('eclipseLocal').textContent !== initialLocalCoverage, `${initialLocalCoverage} → ${app.doc.getElementById('eclipseLocal').textContent}`);
+
+      maximumCoverage.click();
+      await wait(80);
+      assert('Maximal täckning är ett separat stillbildsläge', maximumCoverage.getAttribute('aria-pressed') === 'true' && app.canvas.dataset.eclipseCoverageKey.endsWith(':maximum'), `${maximumCoverage.getAttribute('aria-pressed')} · ${app.canvas.dataset.eclipseCoverageKey}`);
+      assert('Stillbildsläget visar exakt lokalt maximum', app.doc.getElementById('eclipseLocal').textContent.includes('83,0 % maximal täckning'), app.doc.getElementById('eclipseLocal').textContent);
+
+      const beforePlayback = Number(slider.value);
+      play.click();
+      let followedShadow = false;
+      for (let attempt = 0; attempt < 20 && Number(slider.value) <= beforePlayback; attempt++) {
+        await wait(50);
+        followedShadow ||= app.canvas.dataset.eclipseTracking === 'true';
+      }
+      play.click();
+      assert('Animationen flyttar månens skugga längs banan', Number(slider.value) > beforePlayback, `${beforePlayback} → ${slider.value}`);
+      assert('Animationen växlar till rörligt procentfält', currentCoverage.getAttribute('aria-pressed') === 'true' && app.canvas.dataset.eclipseCoverageKey.includes(':current:'), `${currentCoverage.getAttribute('aria-pressed')} · ${app.canvas.dataset.eclipseCoverageKey}`);
+      assert('Kameran följer månskuggan under uppspelning', followedShadow, String(followedShadow));
+      assert('Skuggföljningen stannar när animationen pausas', app.canvas.dataset.eclipseTracking === 'false', app.canvas.dataset.eclipseTracking);
+
+      select.value = '2027-02-06-annular';
+      select.dispatchEvent(new app.win.Event('change', { bubbles: true }));
+      await wait(520);
+      assert('Val av förmörkelse uppdaterar typen', app.doc.getElementById('eclipseKind').textContent === 'Ringformig', app.doc.getElementById('eclipseKind').textContent);
+      assert('Maximum centrerar tidsreglaget', app.doc.getElementById('eclipseTime').textContent === '15:59:32 UTC', app.doc.getElementById('eclipseTime').textContent);
+
+      select.value = '2027-08-02-total';
+      select.dispatchEvent(new app.win.Event('change', { bubbles: true }));
+      await wait(520);
+      assert('Den tredje förmörkelsen kan väljas', app.doc.getElementById('eclipseKind').textContent === 'Total', app.doc.getElementById('eclipseKind').textContent);
+      assert('Den tredje förmörkelsens maximum är korrekt', app.doc.getElementById('eclipseTime').textContent === '10:06:34 UTC', app.doc.getElementById('eclipseTime').textContent);
+
+      select.value = '2029-01-14-partial';
+      select.dispatchEvent(new app.win.Event('change', { bubbles: true }));
+      await wait(520);
+      assert('En partiell förmörkelse kan väljas', app.doc.getElementById('eclipseKind').textContent === 'Partiell', app.doc.getElementById('eclipseKind').textContent);
+      assert('Partiella händelser märks utan centralbana', app.doc.getElementById('eclipseMeta').textContent.includes('ingen centralbana') && app.canvas.dataset.eclipseCentral === 'false', `${app.doc.getElementById('eclipseMeta').textContent} · ${app.canvas.dataset.eclipseCentral}`);
+      const partialBefore = Number(slider.value);
+      play.click();
+      await wait(180);
+      play.click();
+      assert('Partiell penumbra rör sig i animationen', Number(slider.value) > partialBefore, `${partialBefore} → ${slider.value}`);
+
+      select.value = '2031-11-14-hybrid';
+      select.dispatchEvent(new app.win.Event('change', { bubbles: true }));
+      await wait(520);
+      assert('Hybridförmörkelsen visas med egen typ', app.doc.getElementById('eclipseKind').textContent === 'Hybrid' && app.canvas.dataset.eclipseCentral === 'true', `${app.doc.getElementById('eclipseKind').textContent} · ${app.canvas.dataset.eclipseCentral}`);
+
+      select.value = '2048-06-11-annular';
+      select.dispatchEvent(new app.win.Event('change', { bubbles: true }));
+      await wait(520);
+      assert('Den femtionde förmörkelsen kan väljas', app.doc.getElementById('eclipseDate').textContent.includes('2048') && app.doc.getElementById('eclipseKind').textContent === 'Ringformig', `${app.doc.getElementById('eclipseDate').textContent} · ${app.doc.getElementById('eclipseKind').textContent}`);
+    }
+
     async function testDoubleTap() {
       const app = await loadFresh('double');
       const rect = app.canvas.getBoundingClientRect();
@@ -198,6 +285,7 @@
 
     (async () => {
       try {
+        await testEclipseControls();
         await testDoubleTap();
         await testPinchAndRotation();
         await testTrackpadPinch();

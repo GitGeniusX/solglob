@@ -221,6 +221,203 @@
       gap: 9px;
     }
 
+    .eclipse-panel {
+      position: absolute;
+      z-index: 13;
+      top: calc(72px + var(--safe-top));
+      left: 14px;
+      width: min(350px, calc(100% - 82px));
+      border: 1px solid rgba(187, 155, 255, .22);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(19, 17, 42, .91), rgba(7, 17, 31, .88));
+      box-shadow: 0 20px 50px rgba(0,0,0,.32);
+      backdrop-filter: blur(22px) saturate(135%);
+      overflow: hidden;
+    }
+
+    .eclipse-toggle {
+      width: 100%;
+      min-height: 43px;
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+    }
+    .eclipse-toggle strong { font-size: 12px; letter-spacing: .01em; }
+    .eclipse-count { color: var(--muted); font-size: 10px; }
+    .eclipse-chevron { color: var(--muted); font-size: 13px; transition: transform .2s ease; }
+    .eclipse-panel.collapsed .eclipse-chevron { transform: rotate(180deg); }
+    .eclipse-panel.collapsed .eclipse-body { display: none; }
+
+    .eclipse-body {
+      padding: 0 11px 11px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .eclipse-select {
+      width: 100%;
+      height: 36px;
+      margin-top: 9px;
+      padding: 0 32px 0 10px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 11px;
+      color: var(--text);
+      background: rgba(255,255,255,.065);
+      color-scheme: dark;
+      font: 650 12px inherit;
+      cursor: pointer;
+    }
+
+    .eclipse-select optgroup,
+    .eclipse-select option {
+      color: #f8fbff;
+      background-color: #111a2d;
+    }
+
+    .eclipse-select optgroup { color: #b8c7dc; }
+
+    .eclipse-facts {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 4px 10px;
+      margin-top: 8px;
+    }
+    .eclipse-date { font-size: 12px; font-weight: 760; }
+    .eclipse-kind { color: #d7c5ff; font-size: 10px; text-align: right; }
+    .eclipse-region { color: var(--muted); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .eclipse-meta { color: #dce9f8; font-size: 10px; text-align: right; }
+    .eclipse-local {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 3px;
+      padding: 7px 9px;
+      border: 1px solid rgba(112, 215, 255, .2);
+      border-radius: 10px;
+      background: rgba(55, 122, 166, .12);
+      font-size: 10px;
+    }
+    .eclipse-local strong { color: #9ee8ff; font-size: 11px; }
+    .eclipse-local span { color: var(--muted); text-align: right; }
+
+    .eclipse-timeline {
+      display: grid;
+      grid-template-columns: 34px 1fr 46px;
+      align-items: center;
+      gap: 7px;
+      margin-top: 9px;
+    }
+    .eclipse-play, .eclipse-focus {
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.065);
+      cursor: pointer;
+    }
+    .eclipse-play {
+      width: 34px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      padding: 0 0 1px 2px;
+    }
+    .eclipse-slider {
+      width: 100%;
+      height: 24px;
+      margin: 0;
+      accent-color: #d2a9ff;
+      cursor: pointer;
+    }
+    .eclipse-time { color: #f1e9ff; font: 720 11px ui-monospace, SFMono-Regular, Menlo, monospace; text-align: right; }
+
+    .eclipse-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 7px;
+    }
+    .eclipse-legend { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 9px; min-width: 0; }
+    .eclipse-legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 999px; }
+    .legend-dot.partial { background: rgba(174, 118, 255, .7); }
+    .legend-dot.central { background: #ff8b6e; }
+    .coverage-legend { margin-top: 8px; }
+    .coverage-mode {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-top: 8px;
+      padding: 3px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px;
+      background: rgba(2, 9, 18, .34);
+    }
+    .coverage-mode button {
+      min-height: 25px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 720;
+      cursor: pointer;
+    }
+    .coverage-mode button[aria-pressed="true"] {
+      color: #f7fbff;
+      background: linear-gradient(135deg, rgba(82, 173, 215, .35), rgba(151, 103, 222, .3));
+      box-shadow: inset 0 0 0 1px rgba(159, 224, 255, .16);
+    }
+    .coverage-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      color: #eef6ff;
+      font-size: 9px;
+      font-weight: 720;
+    }
+    .coverage-heading span { color: var(--muted); font-weight: 500; }
+    .coverage-gradient {
+      height: 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: linear-gradient(90deg,
+        rgba(80, 82, 171, .65) 0%,
+        #6758bd 20%,
+        #4d7fd0 40%,
+        #31b6cc 60%,
+        #ffd166 82%,
+        #ff754a 98%,
+        #fff4cc 100%);
+      box-shadow: 0 0 14px rgba(95, 160, 222, .18);
+    }
+    .coverage-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2px;
+      color: var(--muted);
+      font: 8px ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .eclipse-focus {
+      height: 27px;
+      flex: 0 0 auto;
+      padding: 0 9px;
+      border-radius: 8px;
+      color: #f3eaff;
+      font-size: 9px;
+      font-weight: 720;
+    }
+
     button, input { font: inherit; }
     button { color: inherit; }
 
@@ -395,6 +592,17 @@
       .results { grid-template-columns: 1fr 1fr; }
       .result-card:last-child { grid-column: 1 / -1; }
       .floating-actions { right: 345px; }
+      .eclipse-panel { width: min(320px, calc(100% - 80px)); }
+    }
+
+    @media (max-width: 430px) {
+      .eclipse-panel { top: calc(68px + var(--safe-top)); left: 10px; width: calc(100% - 72px); }
+      .eclipse-toggle { min-height: 39px; padding: 7px 9px; }
+      .eclipse-body { padding: 0 9px 9px; }
+      .eclipse-select { margin-top: 7px; height: 33px; }
+      .eclipse-facts { margin-top: 6px; }
+      .eclipse-timeline { margin-top: 6px; }
+      .eclipse-footer { margin-top: 4px; }
     }
   </style>
 </head>
@@ -415,6 +623,47 @@
       <canvas id="globeCanvas"></canvas>
       <div class="marker" id="marker" aria-hidden="true"></div>
       <div class="hint" id="hint">Dra för att rotera · nyp eller scrolla för att zooma · tryck för att välja</div>
+      <section class="eclipse-panel" id="eclipsePanel" aria-label="Kommande solförmörkelser">
+        <button class="eclipse-toggle" id="eclipseToggle" type="button" aria-expanded="true" aria-controls="eclipseBody">
+          <span aria-hidden="true">◐</span>
+          <strong>Solförmörkelser</strong>
+          <span class="eclipse-count" id="eclipseCount">– kommande</span>
+          <span class="eclipse-chevron" aria-hidden="true">⌃</span>
+        </button>
+        <div class="eclipse-body" id="eclipseBody">
+          <label>
+            <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Välj solförmörkelse</span>
+            <select class="eclipse-select" id="eclipseSelect"></select>
+          </label>
+          <div class="eclipse-facts">
+            <div class="eclipse-date" id="eclipseDate">–</div>
+            <div class="eclipse-kind" id="eclipseKind">–</div>
+            <div class="eclipse-region" id="eclipseRegion">–</div>
+            <div class="eclipse-meta" id="eclipseMeta">–</div>
+            <div class="eclipse-local" id="eclipseLocal"><strong>Beräknar lokal täckning…</strong></div>
+          </div>
+          <div class="eclipse-timeline">
+            <button class="eclipse-play" id="eclipsePlay" type="button" aria-label="Spela förmörkelsens förlopp" title="Spela förlopp">▶</button>
+            <input class="eclipse-slider" id="eclipseSlider" type="range" step="0.05" aria-label="Tid under solförmörkelsen" />
+            <output class="eclipse-time" id="eclipseTime">– UTC</output>
+          </div>
+          <div class="coverage-mode" role="group" aria-label="Visning av procentuell täckning">
+            <button id="coverageCurrent" type="button" aria-pressed="true">Aktuell tid</button>
+            <button id="coverageMaximum" type="button" aria-pressed="false">Maximal täckning</button>
+          </div>
+          <div class="coverage-legend" id="coverageLegend" aria-label="Procentuell täckning av solytan vid vald tid">
+            <div class="coverage-heading"><strong id="coverageHeading">Vid vald tid</strong><span>av solytan</span></div>
+            <div class="coverage-gradient"></div>
+            <div class="coverage-ticks"><span>0%</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100%</span></div>
+          </div>
+          <div class="eclipse-footer">
+            <div class="eclipse-legend" aria-label="Kartförklaring">
+              <span id="eclipseLegendText"><i class="legend-dot central"></i>Centralbana · konturer visar procent</span>
+            </div>
+            <button class="eclipse-focus" id="eclipseFocus" type="button">Visa maximum</button>
+          </div>
+        </div>
+      </section>
       <div class="floating-actions">
         <button class="round-button" id="zoomInButton" type="button" aria-label="Zooma in" title="Zooma in" style="font-size:25px;font-weight:700;line-height:1">+</button>
         <button class="round-button" id="zoomOutButton" type="button" aria-label="Zooma ut" title="Zooma ut" style="font-size:28px;font-weight:500;line-height:1">−</button>
@@ -478,6 +727,7 @@
   <script src="./assets/vendor/d3.v7.9.0.min.js"></script>
   <script src="./assets/vendor/topojson-client.v3.1.0.min.js"></script>
   <script src="./assets/vendor/versor.v0.2.0.min.js"></script>
+  <script src="./assets/data/solar-eclipses.v1.js?schema=3"></script>
   <script>
   (() => {
     'use strict';
@@ -487,6 +737,8 @@
     const MIN_ZOOM = 0.68;
     const MAX_ZOOM = 16;
     const TIMEZONE_ENDPOINT = 'https://timeapi.io/api/TimeZone/coordinate';
+    const ECLIPSES = Array.isArray(window.SOLAR_ECLIPSES) ? window.SOLAR_ECLIPSES : [];
+    const ECLIPSE_COVERAGE_LEVELS = [.01, .1, .2, .4, .6, .8, .9, .99];
     const timezoneCache = new Map();
     const canvas = document.getElementById('globeCanvas');
     const stage = document.getElementById('globeStage');
@@ -507,8 +759,28 @@
       sunsetMeta: document.getElementById('sunsetMeta'),
       locationText: document.getElementById('locationText'),
       statusPill: document.getElementById('statusPill'),
-      tzValue: document.getElementById('tzValue')
+      tzValue: document.getElementById('tzValue'),
+      eclipsePanel: document.getElementById('eclipsePanel'),
+      eclipseCount: document.getElementById('eclipseCount'),
+      eclipseToggle: document.getElementById('eclipseToggle'),
+      eclipseSelect: document.getElementById('eclipseSelect'),
+      eclipseDate: document.getElementById('eclipseDate'),
+      eclipseKind: document.getElementById('eclipseKind'),
+      eclipseRegion: document.getElementById('eclipseRegion'),
+      eclipseMeta: document.getElementById('eclipseMeta'),
+      eclipseLocal: document.getElementById('eclipseLocal'),
+      eclipsePlay: document.getElementById('eclipsePlay'),
+      eclipseSlider: document.getElementById('eclipseSlider'),
+      eclipseTime: document.getElementById('eclipseTime'),
+      eclipseFocus: document.getElementById('eclipseFocus'),
+      coverageCurrent: document.getElementById('coverageCurrent'),
+      coverageMaximum: document.getElementById('coverageMaximum'),
+      coverageLegend: document.getElementById('coverageLegend'),
+      coverageHeading: document.getElementById('coverageHeading'),
+      eclipseLegendText: document.getElementById('eclipseLegendText')
     };
+
+    const upcomingEclipseIndex = Math.max(0, ECLIPSES.findIndex(eclipse => eclipse.date >= localISODate()));
 
     const state = {
       lat: 57.7089,
@@ -517,8 +789,15 @@
       tzSource: 'iana',
       timeZone: 'Europe/Stockholm',
       timezoneRequestId: 0,
-      locationLabel: 'Göteborg · vald plats'
+      locationLabel: 'Göteborg · vald plats',
+      eclipseIndex: upcomingEclipseIndex,
+      eclipseMinute: ECLIPSES[upcomingEclipseIndex]?.greatest.minute || 0,
+      eclipseCoverageMode: 'current'
     };
+    let eclipseAnimationFrame = null;
+    let eclipsePlaybackStarted = null;
+    let eclipsePlaybackMinute = 0;
+    let localEclipseMaximumCache = null;
 
     function localISODate(date = new Date()) {
       const y = date.getFullYear();
@@ -792,6 +1071,7 @@
       hint.style.opacity = '0';
       updateAll();
       globeController?.setSelectedLocation(state.lat, state.lng);
+      updateSelectedEclipseCoverage();
       if (options.center !== false) centerSelectedLocation();
       if (!options.keepTimezone) resolveSelectedTimeZone(state.lat, state.lng, requestId);
     }
@@ -811,6 +1091,335 @@
 
     function changeZoom(factor) {
       globeController?.zoomBy(factor);
+    }
+
+    function selectedEclipse() {
+      return ECLIPSES[state.eclipseIndex] || null;
+    }
+
+    function formatEclipseDate(iso) {
+      return new Intl.DateTimeFormat('sv-SE', {
+        day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+      }).format(new Date(`${iso}T12:00:00Z`));
+    }
+
+    function formatEclipseMinute(minute) {
+      const roundedSeconds = Math.round(minute * 60);
+      const secondsInDay = ((roundedSeconds % 86400) + 86400) % 86400;
+      const hours = Math.floor(secondsInDay / 3600);
+      const minutes = Math.floor(secondsInDay / 60) % 60;
+      const seconds = secondsInDay % 60;
+      return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')} UTC`;
+    }
+
+    function formatEclipseDuration(seconds) {
+      const rounded = Math.round(seconds);
+      return `${Math.floor(rounded / 60)}m ${String(rounded % 60).padStart(2, '0')}s`;
+    }
+
+    function polynomial(coefficients, time) {
+      let value = 0;
+      for (let index = coefficients.length - 1; index >= 0; index--) {
+        value = value * time + coefficients[index];
+      }
+      return value;
+    }
+
+    function eclipseAtLocationAndTime(eclipse, lat, lng, time) {
+      const elements = eclipse.bessel;
+      const latitude = lat * DEG;
+      const geocentricLatitude = Math.atan(0.99664719 * Math.tan(latitude));
+      const rhoSin = 0.99664719 * Math.sin(geocentricLatitude);
+      const rhoCos = Math.cos(geocentricLatitude);
+      const declination = polynomial(elements.d, time) * DEG;
+      const hourAngle = polynomial(elements.mu, time) * DEG + lng * DEG - elements.deltaT / 13713.44;
+      const sinD = Math.sin(declination);
+      const cosD = Math.cos(declination);
+      const sinH = Math.sin(hourAngle);
+      const cosH = Math.cos(hourAngle);
+      const xi = rhoCos * sinH;
+      const eta = rhoSin * cosD - rhoCos * cosH * sinD;
+      const zeta = rhoSin * sinD + rhoCos * cosH * cosD;
+      const u = polynomial(elements.x, time) - xi;
+      const v = polynomial(elements.y, time) - eta;
+      const distance = Math.hypot(u, v);
+      const l1 = polynomial(elements.l1, time) - zeta * elements.tanF1;
+      const l2 = polynomial(elements.l2, time) - zeta * elements.tanF2;
+      const denominator = l1 + l2;
+      const moonSunRatio = (l1 - l2) / denominator;
+      const normalizedDistance = 2 * distance / denominator;
+      const magnitude = (1 + moonSunRatio - normalizedDistance) / 2;
+      const altitude = Math.asin(
+        sinD * Math.sin(latitude) + cosD * Math.cos(latitude) * cosH
+      ) * RAD;
+      let coverage = 0;
+
+      if (magnitude >= 1 || normalizedDistance <= Math.abs(1 - moonSunRatio) && moonSunRatio >= 1) {
+        coverage = 1;
+      } else if (magnitude > 0) {
+        if (normalizedDistance <= Math.abs(1 - moonSunRatio)) {
+          coverage = moonSunRatio * moonSunRatio;
+        } else {
+          const clampAcos = value => Math.acos(clamp(value, -1, 1));
+          const moonAngle = clampAcos(
+            (normalizedDistance ** 2 + moonSunRatio ** 2 - 1) /
+            (2 * normalizedDistance * moonSunRatio)
+          );
+          const sunAngle = clampAcos(
+            (normalizedDistance ** 2 + 1 - moonSunRatio ** 2) /
+            (2 * normalizedDistance)
+          );
+          const lens = .5 * Math.sqrt(Math.max(0,
+            (-normalizedDistance + moonSunRatio + 1) *
+            (normalizedDistance + moonSunRatio - 1) *
+            (normalizedDistance - moonSunRatio + 1) *
+            (normalizedDistance + moonSunRatio + 1)
+          ));
+          coverage = (moonSunRatio ** 2 * moonAngle + sunAngle - lens) / Math.PI;
+        }
+      }
+
+      return {
+        coverage: clamp(coverage, 0, 1),
+        magnitude,
+        altitude
+      };
+    }
+
+    function calculateLocalEclipseMaximum(eclipse, lat, lng, options = {}) {
+      if (!eclipse?.bessel || window.SOLAR_ECLIPSES_SCHEMA !== 3) {
+        return { coverage: 0, minute: null, dataUnavailable: true };
+      }
+      const stepHours = (options.stepMinutes || 6) / 60;
+      let best = { coverage: 0, time: 0, altitude: -90 };
+      for (let time = -4; time <= 4.0001; time += stepHours) {
+        const circumstances = eclipseAtLocationAndTime(eclipse, lat, lng, time);
+        if (circumstances.altitude >= -.3 && circumstances.coverage > best.coverage) {
+          best = { ...circumstances, time };
+        }
+      }
+      if (options.refine !== false && best.coverage > 0) {
+        const fineStep = 1 / 600;
+        for (let time = best.time - stepHours; time <= best.time + stepHours; time += fineStep) {
+          const circumstances = eclipseAtLocationAndTime(eclipse, lat, lng, time);
+          if (circumstances.altitude >= -.3 && circumstances.coverage > best.coverage) {
+            best = { ...circumstances, time };
+          }
+        }
+      }
+      const minute = (eclipse.bessel.t0 + best.time - eclipse.bessel.deltaT / 3600) * 60;
+      return { ...best, minute };
+    }
+
+    function calculateLocalEclipseAtMinute(eclipse, lat, lng, minute) {
+      if (!eclipse?.bessel || window.SOLAR_ECLIPSES_SCHEMA !== 3) {
+        return { coverage: 0, dataUnavailable: true };
+      }
+      const time = minute / 60 - eclipse.bessel.t0 + eclipse.bessel.deltaT / 3600;
+      const circumstances = eclipseAtLocationAndTime(eclipse, lat, lng, time);
+      return circumstances.altitude >= -.3
+        ? circumstances
+        : { ...circumstances, coverage: 0 };
+    }
+
+    function selectedLocalEclipseMaximum(eclipse) {
+      const key = `${eclipse.id}:${state.lat.toFixed(5)}:${state.lng.toFixed(5)}`;
+      if (localEclipseMaximumCache?.key === key) return localEclipseMaximumCache.value;
+      const value = calculateLocalEclipseMaximum(eclipse, state.lat, state.lng, {
+        stepMinutes: 2
+      });
+      localEclipseMaximumCache = { key, value };
+      return value;
+    }
+
+    function formatCoveragePercent(coverage) {
+      const percent = Math.min(100, coverage * 100);
+      const decimals = percent >= 99.95 ? 0 : 1;
+      return `${percent.toFixed(decimals).replace('.', ',')} %`;
+    }
+
+    function updateSelectedEclipseCoverage() {
+      const eclipse = selectedEclipse();
+      if (!eclipse || !ui.eclipseLocal) return;
+      const maximum = selectedLocalEclipseMaximum(eclipse);
+      if (maximum.dataUnavailable) {
+        ui.eclipseLocal.innerHTML = '<strong>Förmörkelsedata uppdateras</strong><span>ladda om appen</span>';
+        return;
+      }
+      if (maximum.coverage < .001) {
+        ui.eclipseLocal.innerHTML = '<strong>Ingen synlig förmörkelse</strong><span>på vald plats</span>';
+        return;
+      }
+      const maximumTime = formatEclipseMinute(maximum.minute).slice(0, 5);
+      if (state.eclipseCoverageMode === 'maximum') {
+        ui.eclipseLocal.innerHTML = `<strong>${formatCoveragePercent(maximum.coverage)} maximal täckning</strong><span>lokalt maximum ${maximumTime} UTC</span>`;
+        return;
+      }
+      const current = calculateLocalEclipseAtMinute(eclipse, state.lat, state.lng, state.eclipseMinute);
+      ui.eclipseLocal.innerHTML = `<strong>${formatCoveragePercent(current.coverage)} vid vald tid</strong><span>maximum ${formatCoveragePercent(maximum.coverage)} · ${maximumTime} UTC</span>`;
+    }
+
+    function setEclipseCoverageMode(mode, options = {}) {
+      const nextMode = mode === 'maximum' ? 'maximum' : 'current';
+      if (options.pause !== false) pauseEclipsePlayback();
+      state.eclipseCoverageMode = nextMode;
+      const current = nextMode === 'current';
+      ui.coverageCurrent.setAttribute('aria-pressed', String(current));
+      ui.coverageMaximum.setAttribute('aria-pressed', String(!current));
+      ui.coverageHeading.textContent = current ? 'Vid vald tid' : 'Maximal täckning';
+      ui.coverageLegend.setAttribute('aria-label', current
+        ? 'Procentuell täckning av solytan vid vald tid'
+        : 'Maximal procentuell täckning av solytan');
+      updateSelectedEclipseCoverage();
+      globeController?.renderEclipse();
+    }
+
+    function pauseEclipsePlayback() {
+      if (eclipseAnimationFrame !== null) cancelAnimationFrame(eclipseAnimationFrame);
+      eclipseAnimationFrame = null;
+      eclipsePlaybackStarted = null;
+      globeController?.setEclipseTracking(false);
+      ui.eclipsePlay.textContent = '▶';
+      ui.eclipsePlay.setAttribute('aria-label', 'Spela förmörkelsens förlopp');
+      ui.eclipsePlay.title = 'Spela förlopp';
+    }
+
+    function setEclipseMinute(minute, options = {}) {
+      const eclipse = selectedEclipse();
+      if (!eclipse) return;
+      const timeline = eclipse.shadowPath?.length >= 2 ? eclipse.shadowPath : eclipse.path;
+      const first = timeline[0][0];
+      const last = timeline[timeline.length - 1][0];
+      state.eclipseMinute = clamp(Number(minute), first, last);
+      ui.eclipseSlider.value = state.eclipseMinute;
+      ui.eclipseTime.value = formatEclipseMinute(state.eclipseMinute);
+      ui.eclipseTime.textContent = formatEclipseMinute(state.eclipseMinute);
+      updateSelectedEclipseCoverage();
+      if (options.follow) globeController?.followEclipse(state.eclipseMinute);
+      else {
+        globeController?.setEclipseTracking(false);
+        globeController?.renderEclipse();
+      }
+    }
+
+    function focusEclipseMaximum() {
+      const eclipse = selectedEclipse();
+      if (!eclipse) return;
+      pauseEclipsePlayback();
+      setEclipseMinute(eclipse.greatest.minute);
+      globeController?.centerOn(eclipse.greatest.lat, eclipse.greatest.lng);
+    }
+
+    function playEclipse() {
+      const eclipse = selectedEclipse();
+      if (!eclipse) return;
+      if (eclipseAnimationFrame !== null) {
+        pauseEclipsePlayback();
+        return;
+      }
+      if (state.eclipseCoverageMode !== 'current') {
+        setEclipseCoverageMode('current', { pause: false });
+      }
+      const timeline = eclipse.shadowPath?.length >= 2 ? eclipse.shadowPath : eclipse.path;
+      const first = timeline[0][0];
+      const last = timeline[timeline.length - 1][0];
+      if (state.eclipseMinute >= last - 0.01) setEclipseMinute(first);
+      eclipsePlaybackMinute = state.eclipseMinute;
+      eclipsePlaybackStarted = null;
+      ui.eclipsePlay.textContent = '❚❚';
+      ui.eclipsePlay.setAttribute('aria-label', 'Pausa förmörkelsens förlopp');
+      ui.eclipsePlay.title = 'Pausa förlopp';
+
+      function step(now) {
+        if (eclipsePlaybackStarted === null) eclipsePlaybackStarted = now;
+        const elapsed = now - eclipsePlaybackStarted;
+        const minute = eclipsePlaybackMinute + elapsed * (last - first) / 16000;
+        setEclipseMinute(Math.min(last, minute), { follow: true });
+        if (minute < last) {
+          eclipseAnimationFrame = requestAnimationFrame(step);
+        } else {
+          pauseEclipsePlayback();
+        }
+      }
+
+      eclipseAnimationFrame = requestAnimationFrame(step);
+    }
+
+    function updateEclipseControls() {
+      const eclipse = selectedEclipse();
+      if (!eclipse) {
+        ui.eclipsePanel.hidden = true;
+        return;
+      }
+      pauseEclipsePlayback();
+      const timeline = eclipse.shadowPath?.length >= 2 ? eclipse.shadowPath : eclipse.path;
+      const pathStart = timeline[0][0];
+      const pathEnd = timeline[timeline.length - 1][0];
+      const typeLabels = {
+        total: 'Total',
+        annular: 'Ringformig',
+        partial: 'Partiell',
+        hybrid: 'Hybrid'
+      };
+      const hasCentralPath = eclipse.path?.length >= 2;
+      ui.eclipseSelect.value = eclipse.id;
+      ui.eclipseDate.textContent = formatEclipseDate(eclipse.date);
+      ui.eclipseKind.textContent = typeLabels[eclipse.type] || eclipse.type;
+      ui.eclipseRegion.textContent = eclipse.regions;
+      ui.eclipseRegion.title = eclipse.regions;
+      const magnitude = `Magnitud ${eclipse.greatest.magnitude.toFixed(4).replace('.', ',')}`;
+      ui.eclipseMeta.textContent = eclipse.greatest.durationSec
+        ? `${magnitude} · ${formatEclipseDuration(eclipse.greatest.durationSec)}`
+        : `${magnitude} · ingen centralbana`;
+      ui.eclipseLegendText.innerHTML = hasCentralPath
+        ? '<i class="legend-dot central"></i>Centralbana · konturer visar procent'
+        : '<i class="legend-dot central"></i>Penumbrans maximum · konturer visar procent';
+      ui.eclipseSlider.min = pathStart;
+      ui.eclipseSlider.max = pathEnd;
+      setEclipseCoverageMode('current', { pause: false });
+      setEclipseMinute(eclipse.greatest.minute);
+    }
+
+    function bindEclipseControls() {
+      if (!ECLIPSES.length) {
+        ui.eclipsePanel.hidden = true;
+        return;
+      }
+      ui.eclipseCount.textContent = `${ECLIPSES.length} kommande`;
+      const groups = new Map();
+      for (const eclipse of ECLIPSES) {
+        const year = eclipse.date.slice(0, 4);
+        if (!groups.has(year)) {
+          const group = document.createElement('optgroup');
+          group.label = year;
+          groups.set(year, group);
+          ui.eclipseSelect.append(group);
+        }
+        const option = document.createElement('option');
+        option.value = eclipse.id;
+        const typeLabels = { total: 'total', annular: 'ringformig', partial: 'partiell', hybrid: 'hybrid' };
+        option.textContent = `${formatEclipseDate(eclipse.date)} · ${typeLabels[eclipse.type] || eclipse.type}`;
+        groups.get(year).append(option);
+      }
+      ui.eclipseToggle.addEventListener('click', () => {
+        const collapsed = ui.eclipsePanel.classList.toggle('collapsed');
+        ui.eclipseToggle.setAttribute('aria-expanded', String(!collapsed));
+      });
+      ui.eclipseSelect.addEventListener('change', () => {
+        state.eclipseIndex = Math.max(0, ECLIPSES.findIndex(eclipse => eclipse.id === ui.eclipseSelect.value));
+        updateEclipseControls();
+        focusEclipseMaximum();
+      });
+      ui.eclipseSlider.addEventListener('input', () => {
+        pauseEclipsePlayback();
+        setEclipseCoverageMode('current', { pause: false });
+        setEclipseMinute(ui.eclipseSlider.value);
+      });
+      ui.eclipsePlay.addEventListener('click', playEclipse);
+      ui.eclipseFocus.addEventListener('click', focusEclipseMaximum);
+      ui.coverageCurrent.addEventListener('click', () => setEclipseCoverageMode('current'));
+      ui.coverageMaximum.addEventListener('click', () => setEclipseCoverageMode('maximum'));
+      updateEclipseControls();
     }
 
     function bindCommonControls() {
@@ -907,8 +1516,281 @@
       let animationFrame = null;
       let lastTap = null;
       let dataReady = false;
+      const eclipseFeatures = ECLIPSES.map(eclipse => {
+        const centralRows = eclipse.path || [];
+        const boundaryRows = centralRows.filter(row => row.length >= 10);
+        const north = boundaryRows.map(row => [row[6], row[7]]);
+        const south = boundaryRows.slice().reverse().map(row => [row[8], row[9]]);
+        return {
+          centerLine: centralRows.length >= 2 ? {
+            type: 'LineString',
+            coordinates: centralRows.map(row => [row[1], row[2]])
+          } : null,
+          band: north.length >= 2 ? {
+            type: 'Polygon',
+            coordinates: [[...north, ...south, north[0]]]
+          } : null
+        };
+      });
+      const coverageContourCache = new Map();
+      const coverageStyles = [
+        { value: .01, fill: 'rgba(65, 68, 145, .12)', stroke: 'rgba(112, 117, 214, .34)' },
+        { value: .1, fill: 'rgba(78, 71, 165, .14)', stroke: 'rgba(129, 119, 224, .42)' },
+        { value: .2, fill: 'rgba(96, 78, 184, .17)', stroke: 'rgba(154, 139, 240, .62)' },
+        { value: .4, fill: 'rgba(76, 104, 197, .19)', stroke: 'rgba(111, 152, 243, .68)' },
+        { value: .6, fill: 'rgba(45, 155, 195, .21)', stroke: 'rgba(79, 207, 231, .72)' },
+        { value: .8, fill: 'rgba(45, 194, 202, .24)', stroke: 'rgba(112, 239, 229, .82)' },
+        { value: .9, fill: 'rgba(255, 193, 80, .27)', stroke: 'rgba(255, 218, 126, .9)' },
+        { value: .99, fill: 'rgba(255, 102, 68, .34)', stroke: 'rgba(255, 150, 102, .95)' }
+      ];
 
       stage.classList.add('loading');
+
+      function coverageContourKey(eclipse) {
+        if (state.eclipseCoverageMode === 'maximum') return `${eclipse.id}:maximum`;
+        const timeline = eclipse.shadowPath?.length >= 2 ? eclipse.shadowPath : eclipse.path;
+        const first = timeline[0][0];
+        const last = timeline[timeline.length - 1][0];
+        const minute = clamp(Math.round(state.eclipseMinute / 2) * 2, first, last);
+        return `${eclipse.id}:current:${minute.toFixed(2)}`;
+      }
+
+      function getCoverageContours(eclipse) {
+        const cacheKey = coverageContourKey(eclipse);
+        if (coverageContourCache.has(cacheKey)) return coverageContourCache.get(cacheKey);
+        const dynamicMinute = state.eclipseCoverageMode === 'current'
+          ? Number(cacheKey.split(':').at(-1))
+          : null;
+        const step = 4;
+        const gridWidth = 360 / step + 1;
+        const gridHeight = 180 / step + 1;
+        const values = new Float32Array(gridWidth * gridHeight);
+        for (let y = 0; y < gridHeight; y++) {
+          const lat = 90 - y * step;
+          for (let x = 0; x < gridWidth; x++) {
+            const lng = -180 + x * step;
+            values[y * gridWidth + x] = dynamicMinute === null
+              ? calculateLocalEclipseMaximum(eclipse, lat, lng, {
+                stepMinutes: 8,
+                refine: false
+              }).coverage
+              : calculateLocalEclipseAtMinute(eclipse, lat, lng, dynamicMinute).coverage;
+          }
+        }
+        const contours = d3.contours()
+          .size([gridWidth, gridHeight])
+          .smooth(true)
+          .thresholds(ECLIPSE_COVERAGE_LEVELS)(values)
+          .map(contour => ({
+            value: contour.value,
+            feature: {
+              type: 'MultiPolygon',
+              coordinates: contour.coordinates.map(polygon => polygon.map(ring => ring.map(point => [
+                clamp(-180 + point[0] * step, -180, 180),
+                clamp(90 - point[1] * step, -90, 90)
+              ]).reverse()))
+            }
+          }));
+        coverageContourCache.set(cacheKey, contours);
+        if (coverageContourCache.size > 52) {
+          const oldestDynamicKey = [...coverageContourCache.keys()].find(key => key.includes(':current:'));
+          if (oldestDynamicKey) coverageContourCache.delete(oldestDynamicKey);
+        }
+        return contours;
+      }
+
+      function eclipseAtMinute(eclipse, minute) {
+        const centralRows = eclipse.path || [];
+        const onCentralPath = centralRows.length >= 2 &&
+          minute >= centralRows[0][0] && minute <= centralRows[centralRows.length - 1][0];
+        const rows = onCentralPath ? centralRows : eclipse.shadowPath;
+        if (!rows?.length) {
+          return {
+            lng: eclipse.greatest.lng,
+            lat: eclipse.greatest.lat,
+            widthKm: null,
+            durationSec: 0,
+            magnitude: eclipse.greatest.magnitude,
+            coverage: 0,
+            central: false
+          };
+        }
+        if (rows.length === 1) {
+          return {
+            lng: rows[0][1], lat: rows[0][2], widthKm: null, durationSec: 0,
+            magnitude: eclipse.greatest.magnitude, coverage: rows[0][3] || 0, central: false
+          };
+        }
+        let upperIndex = rows.findIndex(row => row[0] >= minute);
+        if (upperIndex <= 0) upperIndex = 1;
+        if (upperIndex < 0) upperIndex = rows.length - 1;
+        const before = rows[upperIndex - 1];
+        const after = rows[upperIndex];
+        const progress = clamp((minute - before[0]) / Math.max(.001, after[0] - before[0]), 0, 1);
+        const location = d3.geoInterpolate([before[1], before[2]], [after[1], after[2]])(progress);
+        return {
+          lng: location[0],
+          lat: location[1],
+          widthKm: onCentralPath ? before[3] + (after[3] - before[3]) * progress : null,
+          durationSec: onCentralPath ? before[4] + (after[4] - before[4]) * progress : 0,
+          magnitude: onCentralPath
+            ? before[5] + (after[5] - before[5]) * progress
+            : eclipse.greatest.magnitude,
+          coverage: onCentralPath ? 1 : before[3] + (after[3] - before[3]) * progress,
+          central: onCentralPath
+        };
+      }
+
+      function drawEclipseOverlay() {
+        const eclipse = selectedEclipse();
+        const features = eclipseFeatures[state.eclipseIndex];
+        if (!eclipse || !features) return;
+        const current = eclipseAtMinute(eclipse, state.eclipseMinute);
+        const contours = getCoverageContours(eclipse);
+        canvas.dataset.eclipseCoverageMode = state.eclipseCoverageMode;
+        canvas.dataset.eclipseCoverageKey = coverageContourKey(eclipse);
+        canvas.dataset.eclipseCentral = String(current.central);
+
+        context.save();
+        for (const contour of contours) {
+          const style = coverageStyles.find(item => item.value === contour.value);
+          if (!style) continue;
+          context.beginPath();
+          path(contour.feature);
+          context.fillStyle = style.fill;
+          context.fill();
+          context.strokeStyle = style.stroke;
+          context.lineWidth = contour.value >= .8 ? 1.35 : .9;
+          context.stroke();
+        }
+
+        if (features.band) {
+          context.beginPath();
+          path(features.band);
+          context.fillStyle = ['total', 'hybrid'].includes(eclipse.type)
+            ? `rgba(255, 102, 91, ${state.eclipseCoverageMode === 'current' ? .13 : .28})`
+            : `rgba(255, 157, 72, ${state.eclipseCoverageMode === 'current' ? .12 : .26})`;
+          context.fill();
+          context.strokeStyle = ['total', 'hybrid'].includes(eclipse.type) ? '#ff8b73' : '#ffbd69';
+          context.lineWidth = 1.4;
+          context.stroke();
+        }
+
+        if (features.centerLine) {
+          context.beginPath();
+          path(features.centerLine);
+          context.strokeStyle = '#ffe28a';
+          context.lineWidth = 1.35;
+          context.setLineDash([4, 3]);
+          context.stroke();
+          context.setLineDash([]);
+        }
+
+        if (isLocationVisible(current.lng, current.lat)) {
+          const point = projection([current.lng, current.lat]);
+          const previous = eclipseAtMinute(eclipse, state.eclipseMinute - 2);
+          if (isLocationVisible(previous.lng, previous.lat)) {
+            const previousPoint = projection([previous.lng, previous.lat]);
+            context.beginPath();
+            context.moveTo(previousPoint[0], previousPoint[1]);
+            context.lineTo(point[0], point[1]);
+            context.strokeStyle = 'rgba(255, 226, 138, .78)';
+            context.lineWidth = 3;
+            context.stroke();
+          }
+          const physicalRadius = current.central
+            ? projection.scale() * (current.widthKm / 2 / 6371)
+            : 8 + 5 * current.coverage;
+          const shadowRadius = clamp(physicalRadius, 7, 15);
+          context.beginPath();
+          context.arc(point[0], point[1], shadowRadius + 9, 0, Math.PI * 2);
+          context.strokeStyle = 'rgba(255, 221, 128, .38)';
+          context.lineWidth = 2;
+          context.stroke();
+          context.beginPath();
+          context.arc(point[0], point[1], shadowRadius + 5, 0, Math.PI * 2);
+          context.fillStyle = 'rgba(255, 205, 106, .28)';
+          context.fill();
+          context.beginPath();
+          context.arc(point[0], point[1], shadowRadius, 0, Math.PI * 2);
+          context.fillStyle = current.central
+            ? (['total', 'hybrid'].includes(eclipse.type) ? 'rgba(2, 3, 8, .94)' : 'rgba(45, 18, 7, .9)')
+            : 'rgba(38, 31, 79, .86)';
+          context.fill();
+          context.strokeStyle = current.central && ['total', 'hybrid'].includes(eclipse.type) ? '#ffcf70' : '#ff9d48';
+          context.lineWidth = 2;
+          context.stroke();
+          if (current.central && eclipse.type === 'annular') {
+            context.beginPath();
+            context.arc(point[0], point[1], Math.max(2.5, shadowRadius * .45), 0, Math.PI * 2);
+            context.strokeStyle = '#ffe09a';
+            context.lineWidth = 1.4;
+            context.stroke();
+          }
+          const label = current.central ? 'Månskugga' : 'Störst täckning';
+          context.font = '800 9px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          context.textAlign = 'left';
+          context.textBaseline = 'middle';
+          context.lineWidth = 4;
+          context.strokeStyle = 'rgba(3, 8, 17, .94)';
+          context.strokeText(label, point[0] + shadowRadius + 7, point[1]);
+          context.fillStyle = '#ffe39a';
+          context.fillText(label, point[0] + shadowRadius + 7, point[1]);
+        }
+        context.restore();
+      }
+
+      function drawEclipseCoverageLabels() {
+        const eclipse = selectedEclipse();
+        if (!eclipse) return;
+        const contours = getCoverageContours(eclipse);
+        const current = eclipseAtMinute(eclipse, state.eclipseMinute);
+        const shadowPoint = isLocationVisible(current.lng, current.lat)
+          ? projection([current.lng, current.lat])
+          : null;
+        const occupied = [];
+        context.save();
+        context.font = '800 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        context.textAlign = 'center';
+        context.textBaseline = 'middle';
+        context.lineJoin = 'round';
+        const [centerX, centerY] = projection.translate();
+        const targetAngles = new Map([
+          [.2, 0], [.4, Math.PI / 3], [.6, 2 * Math.PI / 3],
+          [.8, Math.PI], [.9, -2 * Math.PI / 3], [.99, -Math.PI / 3]
+        ]);
+        for (const contour of contours) {
+          if (contour.value < .2) continue;
+          if (state.eclipseCoverageMode === 'current' && contour.value >= .9) continue;
+          const targetAngle = targetAngles.get(contour.value) || 0;
+          let point = null;
+          const candidates = [];
+          const coordinates = contour.feature.coordinates.flat(2);
+          for (const location of coordinates) {
+            if (!isLocationVisible(location[0], location[1])) continue;
+            const projected = projection(location);
+            if (!projected || projected[0] < 18 || projected[0] > width - 18 || projected[1] < 18 || projected[1] > height - 18) continue;
+            const angle = Math.atan2(projected[1] - centerY, projected[0] - centerX);
+            const difference = Math.abs(Math.atan2(Math.sin(angle - targetAngle), Math.cos(angle - targetAngle)));
+            candidates.push({ projected, difference });
+          }
+          candidates.sort((a, b) => a.difference - b.difference);
+          const candidate = candidates.find(item => {
+            if (shadowPoint && Math.hypot(item.projected[0] - shadowPoint[0], item.projected[1] - shadowPoint[1]) < 82) return false;
+            return occupied.every(other => Math.hypot(item.projected[0] - other[0], item.projected[1] - other[1]) >= 36);
+          });
+          if (candidate) point = candidate.projected;
+          if (!point) continue;
+          occupied.push(point);
+          const label = `${Math.round(contour.value * 100)}%`;
+          context.lineWidth = 4;
+          context.strokeStyle = 'rgba(3, 8, 17, .92)';
+          context.strokeText(label, point[0], point[1]);
+          context.fillStyle = contour.value >= .9 ? '#ffe19a' : '#d8f5ff';
+          context.fillText(label, point[0], point[1]);
+        }
+        context.restore();
+      }
 
       function prepareDataset(topology) {
         const countries = topojson.feature(topology, topology.objects.countries);
@@ -1074,7 +1956,9 @@
           context.lineWidth = 0.82;
           context.stroke();
 
+          drawEclipseOverlay();
           drawLabels(dataset.countries, lowDetail);
+          drawEclipseCoverageLabels();
         }
 
         context.beginPath();
@@ -1307,6 +2191,26 @@
         animationFrame = requestAnimationFrame(step);
       }
 
+      function followEclipse(minute) {
+        const eclipse = selectedEclipse();
+        if (!eclipse) return;
+        cancelAnimation();
+        const current = eclipseAtMinute(eclipse, minute);
+        const rotation = projection.rotate();
+        const targetLongitude = -current.lng;
+        projection.rotate([
+          rotation[0] + ((((targetLongitude - rotation[0]) % 360) + 540) % 360 - 180),
+          -current.lat,
+          0
+        ]);
+        canvas.dataset.eclipseTracking = 'true';
+        render(false);
+      }
+
+      function setEclipseTracking(active) {
+        canvas.dataset.eclipseTracking = String(Boolean(active));
+      }
+
       function setSelectedLocation(lat, lng) {
         if (datasets.high) {
           const selected = datasets.high.countries.features.find(country => d3.geoContains(country, [lng, lat]));
@@ -1349,8 +2253,13 @@
 
       return {
         centerOn,
+        followEclipse,
+        setEclipseTracking,
         setSelectedLocation,
         updateMarker: updateMarkerPosition,
+        renderEclipse() {
+          render(false);
+        },
         zoomBy(factor) {
           animateZoom(zoom * factor, projection.translate());
         }
@@ -1362,6 +2271,7 @@
     }
 
     globeController = createPoliticalGlobe();
+    bindEclipseControls();
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' }).catch(() => {});
